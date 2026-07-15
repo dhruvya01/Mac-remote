@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="aurora">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Mac Remote Pro ✨</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Nunito:wght@700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Dreamy Blobs -->
+<div class="blob-bg" aria-hidden="true">
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+    <div class="blob blob3"></div>
+</div>
+
+<!-- ── Header ────────────────────────────────────────── -->
+<header class="app-header">
+    <div class="header-left">
+        <div class="status-pill" id="status-pill">
+            <span class="status-dot" id="status-dot"></span>
+            <span id="status-text">Connecting…</span>
+        </div>
+    </div>
+    <div class="header-title">Mac Remote <span class="pro-badge">PRO</span></div>
+    <div class="header-right">
+        <button class="icon-btn-sm" id="btn-qr" title="Show QR Code">⊞</button>
+        <button class="icon-btn-sm" id="btn-theme-toggle" title="Themes">🎨</button>
+    </div>
+</header>
+
+<!-- ── Theme Drawer ──────────────────────────────────── -->
+<div class="theme-drawer" id="theme-drawer">
+    <div class="drawer-handle"></div>
+    <div class="drawer-title">✨ Pick a Vibe</div>
+    <div class="theme-grid">
+        <button class="theme-card active" data-theme="aurora">
+            <div class="theme-swatch" style="background:linear-gradient(135deg,#b48cff,#ff8ec8)"></div>
+            <span>Aurora</span>
+        </button>
+        <button class="theme-card" data-theme="rose">
+            <div class="theme-swatch" style="background:linear-gradient(135deg,#ff8fb4,#ffb07a)"></div>
+            <span>Rose</span>
+        </button>
+        <button class="theme-card" data-theme="ocean">
+            <div class="theme-swatch" style="background:linear-gradient(135deg,#7dd3fc,#67e8f9)"></div>
+            <span>Ocean</span>
+        </button>
+        <button class="theme-card" data-theme="forest">
+            <div class="theme-swatch" style="background:linear-gradient(135deg,#86efac,#6ee7b7)"></div>
+            <span>Forest</span>
+        </button>
+        <button class="theme-card" data-theme="midnight">
+            <div class="theme-swatch" style="background:linear-gradient(135deg,#a5b4fc,#c4b5fd)"></div>
+            <span>Midnight</span>
+        </button>
+        <button class="theme-card" data-theme="candy">
+            <div class="theme-swatch" style="background:linear-gradient(135deg,#f9a8d4,#c084fc)"></div>
+            <span>Candy</span>
+        </button>
+        <button class="theme-card" data-theme="sunset">
+            <div class="theme-swatch" style="background:linear-gradient(135deg,#fbbf24,#fb923c)"></div>
+            <span>Sunset</span>
+        </button>
+        <button class="theme-card" data-theme="neon">
+            <div class="theme-swatch" style="background:linear-gradient(135deg,#6ee7b7,#7dd3fc)"></div>
+            <span>Neon</span>
+        </button>
+    </div>
+</div>
+<div class="drawer-backdrop" id="drawer-backdrop"></div>
+
+<!-- ── QR Modal ───────────────────────────────────────── -->
+<div class="modal-overlay" id="qr-modal">
+    <div class="modal-card">
+        <div class="modal-title">📱 Scan to Connect</div>
+        <div class="qr-wrap">
+            <img id="qr-img" src="" alt="QR Code" width="200" height="200">
+        </div>
+        <div class="qr-url" id="qr-url"></div>
+        <p class="modal-hint">Make sure your phone is on the same Wi-Fi ✨</p>
+        <button class="pill-btn accent full" id="btn-close-qr">Close</button>
+    </div>
+</div>
+
+<!-- ── Main Tabs ─────────────────────────────────────── -->
+<main class="tab-pages" id="tab-pages">
+
+    <!-- ① TRACKPAD ──────────────────────────────────── -->
+    <section class="page" id="page-trackpad" data-idx="0">
+        <div class="trackpad-container">
+            <div id="trackpad" class="trackpad">
+                <div class="trackpad-hint" id="trackpad-hint">
+                    <div class="hint-icon">✨</div>
+                    <div class="hint-text">Drag to move · Tap to click<br>2 fingers to scroll</div>
+                </div>
+                <canvas id="trackpad-canvas"></canvas>
+            </div>
+
+            <div class="slider-row">
+                <span class="slider-label">🐢</span>
+                <input type="range" id="sensitivity-slider" class="slider" min="0.5" max="4" step="0.1" value="1.5">
+                <span class="slider-label">🐇</span>
+            </div>
+
+            <div class="btn-row">
+                <button class="pill-btn" id="btn-left-click">👆 Tap</button>
+                <button class="pill-btn" id="btn-dbl-click">✌️ Double</button>
+                <button class="pill-btn" id="btn-right-click">👇 Right</button>
+            </div>
+
+            <div class="btn-row">
+                <button class="pill-btn accent" id="btn-space-left">◀ Space</button>
+                <button class="pill-btn sm" id="btn-mission">⬛</button>
+                <button class="pill-btn sm" id="btn-launchpad">🚀</button>
+                <button class="pill-btn sm" id="btn-spotlight">🔍</button>
+                <button class="pill-btn accent" id="btn-space-right">Space ▶</button>
+            </div>
+
+            <div class="keyboard-row">
+                <input type="text" id="keyboard-input" class="glass-input" placeholder="⌨️ Type here…" autocomplete="off" autocorrect="off" spellcheck="false">
+                <button class="pill-btn sm" id="btn-enter">↩</button>
+                <button class="pill-btn sm" id="btn-backspace">⌫</button>
+            </div>
+
+            <div class="shortcuts-grid">
+                <button class="shortcut-chip" data-cmd="c">⌘C</button>
+                <button class="shortcut-chip" data-cmd="v">⌘V</button>
+                <button class="shortcut-chip" data-cmd="x">⌘X</button>
+                <button class="shortcut-chip" data-cmd="z">⌘Z</button>
+                <button class="shortcut-chip" data-cmd="a">⌘A</button>
+                <button class="shortcut-chip" data-cmd="s">⌘S</button>
+                <button class="shortcut-chip" data-cmd="w">⌘W</button>
+                <button class="shortcut-chip" data-cmd="tab">⌘⇥</button>
+                <button class="shortcut-chip" data-cmd="q">⌘Q</button>
+                <button class="shortcut-chip" data-cmd="r">⌘R</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ② NOW PLAYING ────────────────────────────────── -->
+    <section class="page" id="page-music" data-idx="1">
+        <div class="music-page">
+            <div class="vinyl-wrapper">
+                <div class="vinyl" id="vinyl">
+                    <div class="vinyl-label">
+                        <div id="now-emoji">🎵</div>
+                    </div>
+                    <div class="vinyl-grooves"></div>
+                </div>
+                <div class="vinyl-shadow"></div>
+            </div>
+
+            <div class="track-info">
+                <div class="track-title" id="track-title">Nothing Playing</div>
+                <div class="track-artist" id="track-artist">Open Spotify or Apple Music</div>
+                <div class="track-meta" id="track-meta"></div>
+            </div>
+
+            <div class="transport">
+                <button class="transport-btn" id="btn-prev">⏮</button>
+                <button class="transport-btn main" id="btn-play-pause">⏯</button>
+                <button class="transport-btn" id="btn-next">⏭</button>
+            </div>
+
+            <div class="vol-control">
+                <span class="vol-icon">🔈</span>
+                <input type="range" id="vol-slider" class="slider accent-track" min="0" max="100" value="50">
+                <span class="vol-icon">🔊</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ③ APPS ───────────────────────────────────────── -->
+    <section class="page" id="page-apps" data-idx="2">
+        <div class="page-inner">
+            <div class="search-row">
+                <input type="search" id="app-search" class="glass-input" placeholder="🔍 Search apps…" autocorrect="off">
+                <button class="icon-btn-sm" id="btn-refresh-apps">↺</button>
+            </div>
+            <div class="app-grid" id="app-grid">
+                <div class="empty-state">Loading apps… ✨</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ④ SYSTEM ──────────────────────────────────────── -->
+    <section class="page" id="page-system" data-idx="3">
+        <div class="page-inner">
+            <!-- Stats bar -->
+            <div class="stats-row" id="stats-row">
+                <div class="stat-card">
+                    <div class="stat-val" id="stat-disk">—</div>
+                    <div class="stat-lbl">Disk</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-val" id="stat-cpu">—</div>
+                    <div class="stat-lbl">CPU</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-val" id="stat-ram">—</div>
+                    <div class="stat-lbl">RAM</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-val" id="stat-uptime">—</div>
+                    <div class="stat-lbl">Uptime</div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="section-hdr">⚡ Quick Actions</div>
+            <div class="sys-grid">
+                <button class="sys-tile" data-action="lock">
+                    <span>🔒</span><span>Lock</span>
+                </button>
+                <button class="sys-tile" data-action="sleep">
+                    <span>💤</span><span>Sleep</span>
+                </button>
+                <button class="sys-tile" data-action="restart">
+                    <span>🔄</span><span>Restart</span>
+                </button>
+                <button class="sys-tile" data-action="display_sleep">
+                    <span>🖥️</span><span>Display Off</span>
+                </button>
+                <button class="sys-tile" data-action="screensaver">
+                    <span>🌌</span><span>Screen Saver</span>
+                </button>
+                <button class="sys-tile" data-action="eject_drives">
+                    <span>⏏️</span><span>Eject All</span>
+                </button>
+                <button class="sys-tile" data-action="dark_mode">
+                    <span>🌗</span><span>Dark Mode</span>
+                </button>
+                <button class="sys-tile" data-action="hidden_files">
+                    <span>🙈</span><span>Hidden Files</span>
+                </button>
+                <button class="sys-tile" data-action="force_quit">
+                    <span>🛑</span><span>Force Quit</span>
+                </button>
+                <button class="sys-tile" data-action="close_window">
+                    <span>✖️</span><span>Close Window</span>
+                </button>
+                <button class="sys-tile" data-action="quit_active_app">
+                    <span>🚪</span><span>Quit App</span>
+                </button>
+                <button class="sys-tile" data-action="toggle_fullscreen">
+                    <span>🎞️</span><span>Fullscreen</span>
+                </button>
+            </div>
+
+            <!-- Navigation -->
+            <div class="section-hdr">🧭 Navigate</div>
+            <div class="sys-grid">
+                <button class="sys-tile" data-action="mission">
+                    <span>🪟</span><span>Mission</span>
+                </button>
+                <button class="sys-tile" data-action="spotlight">
+                    <span>🔍</span><span>Spotlight</span>
+                </button>
+                <button class="sys-tile" data-action="launchpad">
+                    <span>🚀</span><span>Launchpad</span>
+                </button>
+                <button class="sys-tile" data-action="notification">
+                    <span>🔔</span><span>Notifs</span>
+                </button>
+                <button class="sys-tile" data-action="screenshot">
+                    <span>📸</span><span>Screenshot</span>
+                </button>
+                <button class="sys-tile" data-action="screenshot_area">
+                    <span>✂️</span><span>Crop</span>
+                </button>
+                <button class="sys-tile" data-action="minimize_all">
+                    <span>📉</span><span>Minimize All</span>
+                </button>
+                <button class="sys-tile" data-action="show_desktop">
+                    <span>🖥️</span><span>Desktop</span>
+                </button>
+                <button class="sys-tile" data-action="open_downloads">
+                    <span>📂</span><span>Downloads</span>
+                </button>
+                <button class="sys-tile" data-action="new_finder">
+                    <span>📁</span><span>New Finder</span>
+                </button>
+                <button class="sys-tile" data-action="web_search">
+                    <span>🌐</span><span>Web Search</span>
+                </button>
+            </div>
+
+            <!-- Quick Web -->
+            <div class="section-hdr">🌐 Quick Web</div>
+            <div class="sys-grid">
+                <button class="sys-tile" data-action="web_yt"><span>▶️</span><span>YouTube</span></button>
+                <button class="sys-tile" data-action="web_nf"><span>🍿</span><span>Netflix</span></button>
+                <button class="sys-tile" data-action="web_rd"><span>👽</span><span>Reddit</span></button>
+                <button class="sys-tile" data-action="web_tw"><span>🐦</span><span>X (Twitter)</span></button>
+                <button class="sys-tile" data-action="web_gm"><span>✉️</span><span>Gmail</span></button>
+                <button class="sys-tile" data-action="web_cg"><span>🤖</span><span>ChatGPT</span></button>
+                <button class="sys-tile" data-action="web_gh"><span>🐙</span><span>GitHub</span></button>
+                <button class="sys-tile" data-action="web_amz"><span>🛒</span><span>Amazon</span></button>
+            </div>
+
+            <!-- Tools -->
+            <div class="section-hdr">🛠️ Tools</div>
+            <div class="sys-grid">
+                <button class="sys-tile" id="btn-live-screen">
+                    <span>📺</span><span>Live Screen</span>
+                </button>
+                <button class="sys-tile" data-action="mute_mic">
+                    <span>🎤</span><span>Mic</span>
+                </button>
+                <button class="sys-tile" data-action="empty_trash">
+                    <span>🗑️</span><span>Trash</span>
+                </button>
+                <button class="sys-tile" data-action="brightness_up">
+                    <span>☀️</span><span>Bright+</span>
+                </button>
+                <button class="sys-tile" data-action="brightness_down">
+                    <span>🌑</span><span>Bright-</span>
+                </button>
+                <button class="sys-tile" data-action="open_settings">
+                    <span>⚙️</span><span>Settings</span>
+                </button>
+                <button class="sys-tile" data-action="ping_mac">
+                    <span>🔊</span><span>Ping Mac</span>
+                </button>
+                <button class="sys-tile" data-action="clear_clipboard">
+                    <span>🧹</span><span>Clear Clip</span>
+                </button>
+                <button class="sys-tile" data-action="read_clipboard">
+                    <span>📖</span><span>Read Clip</span>
+                </button>
+                <button class="sys-tile" data-action="delete_selected">
+                    <span>🗑️</span><span>Delete Item</span>
+                </button>
+                <button class="sys-tile" data-action="paste_mac">
+                    <span>📋</span><span>Paste on Mac</span>
+                </button>
+                <button class="sys-tile" data-action="open_calculator">
+                    <span>🧮</span><span>Calculator</span>
+                </button>
+                <button class="sys-tile" data-action="activity_monitor">
+                    <span>📊</span><span>Activity</span>
+                </button>
+                <button class="sys-tile" data-action="toggle_mute">
+                    <span>🔇</span><span>Toggle Mute</span>
+                </button>
+                <button class="sys-tile" data-action="speak_time">
+                    <span>🕒</span><span>Speak Time</span>
+                </button>
+            </div>
+
+            <!-- Admin & Utilities -->
+            <div class="section-hdr">🔧 Admin & Utilities</div>
+            <div class="sys-grid">
+                <button class="sys-tile" data-action="adm_dock"><span>🪄</span><span>Restart Dock</span></button>
+                <button class="sys-tile" data-action="adm_finder"><span>🪄</span><span>Restart Finder</span></button>
+                <button class="sys-tile" data-action="adm_menu"><span>🪄</span><span>Restart Menu</span></button>
+                <button class="sys-tile" data-action="adm_ip"><span>🌐</span><span>Speak IP</span></button>
+                <button class="sys-tile" data-action="adm_cpu"><span>💻</span><span>Speak CPU</span></button>
+                <button class="sys-tile" data-action="adm_lock"><span>🔒</span><span>Lock Screen</span></button>
+                <button class="sys-tile" data-action="adm_net"><span>🛜</span><span>Network Prefs</span></button>
+                <button class="sys-tile" data-action="adm_bt"><span>🦷</span><span>Bluetooth Prefs</span></button>
+                <button class="sys-tile" data-action="adm_disp"><span>🖥️</span><span>Display Prefs</span></button>
+            </div>
+
+            <!-- Accessibility -->
+            <div class="section-hdr">👓 Accessibility</div>
+            <div class="sys-grid">
+                <button class="sys-tile" data-action="zoom_in">
+                    <span>🔍</span><span>Zoom In</span>
+                </button>
+                <button class="sys-tile" data-action="zoom_out">
+                    <span>🔎</span><span>Zoom Out</span>
+                </button>
+                <button class="sys-tile" data-action="invert_colors">
+                    <span>🎨</span><span>Invert Color</span>
+                </button>
+            </div>
+
+            <!-- Clipboard -->
+            <div class="section-hdr">📋 Clipboard</div>
+            <div class="clip-box">
+                <textarea id="clip-text" class="clip-input" placeholder="Paste text here, or pull from your Mac…" rows="3"></textarea>
+                <div class="clip-actions">
+                    <button class="pill-btn sm accent" id="btn-clip-push">📤 Send</button>
+                    <button class="pill-btn sm" id="btn-clip-pull">📥 Pull</button>
+                </div>
+            </div>
+
+            <!-- TTS / Speak -->
+            <div class="section-hdr">🗣️ Text to Speech</div>
+            <div class="clip-box">
+                <div class="clip-actions">
+                    <input type="text" id="tts-text" class="glass-input" placeholder="Type what to say…">
+                    <button class="pill-btn sm accent" id="btn-speak">🗣️ Speak</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ⑤ MACROS ──────────────────────────────────────── -->
+    <section class="page" id="page-macros" data-idx="4">
+        <div class="page-inner">
+            <div class="macro-list">
+                <button class="macro-tile" data-macro="morning">
+                    <span class="macro-emoji">🌅</span>
+                    <div class="macro-info">
+                        <div class="macro-name">Morning Mode</div>
+                        <div class="macro-desc">Safari + Mail + Spotify → hits play</div>
+                    </div>
+                    <div class="macro-arrow">▶</div>
+                </button>
+                <button class="macro-tile" data-macro="focus">
+                    <span class="macro-emoji">🎯</span>
+                    <div class="macro-info">
+                        <div class="macro-name">Focus Mode</div>
+                        <div class="macro-desc">Hides all distracting windows</div>
+                    </div>
+                    <div class="macro-arrow">▶</div>
+                </button>
+                <button class="macro-tile" data-macro="present">
+                    <span class="macro-emoji">📽️</span>
+                    <div class="macro-info">
+                        <div class="macro-name">Presentation</div>
+                        <div class="macro-desc">Opens Keynote for presenting</div>
+                    </div>
+                    <div class="macro-arrow">▶</div>
+                </button>
+                <button class="macro-tile" data-macro="dnd">
+                    <span class="macro-emoji">🤫</span>
+                    <div class="macro-info">
+                        <div class="macro-name">Do Not Disturb</div>
+                        <div class="macro-desc">Toggle notification center</div>
+                    </div>
+                    <div class="macro-arrow">▶</div>
+                </button>
+                <button class="macro-tile" data-macro="caffeine">
+                    <span class="macro-emoji">☕</span>
+                    <div class="macro-info">
+                        <div class="macro-name">Caffeine</div>
+                        <div class="macro-desc">Stay awake for 1 hour</div>
+                    </div>
+                    <div class="macro-arrow">▶</div>
+                </button>
+                <button class="macro-tile" data-macro="open_browser">
+                    <span class="macro-emoji">🌐</span>
+                    <div class="macro-info">
+                        <div class="macro-name">Open Browser</div>
+                        <div class="macro-desc">Launches Safari quickly</div>
+                    </div>
+                    <div class="macro-arrow">▶</div>
+                </button>
+                <button class="macro-tile" data-macro="terminal">
+                    <span class="macro-emoji">⬛</span>
+                    <div class="macro-info">
+                        <div class="macro-name">Open Terminal</div>
+                        <div class="macro-desc">Pop open the command line</div>
+                    </div>
+                    <div class="macro-arrow">▶</div>
+                </button>
+                <button class="macro-tile" data-macro="quick_note">
+                    <span class="macro-emoji">📝</span>
+                    <div class="macro-info">
+                        <div class="macro-name">Quick Note</div>
+                        <div class="macro-desc">Create a new blank note</div>
+                    </div>
+                    <div class="macro-arrow">▶</div>
+                </button>
+                <button class="macro-tile" data-macro="new_email">
+                    <span class="macro-emoji">✉️</span>
+                    <div class="macro-info">
+                        <div class="macro-name">New Email</div>
+                        <div class="macro-desc">Draft a new email message</div>
+                    </div>
+                    <div class="macro-arrow">▶</div>
+                </button>
+                <button class="macro-tile" data-macro="new_event">
+                    <span class="macro-emoji">📅</span>
+                    <div class="macro-info">
+                        <div class="macro-name">New Calendar Event</div>
+                        <div class="macro-desc">Add a new event quickly</div>
+                    </div>
+                    <div class="macro-arrow">▶</div>
+                </button>
+                <button class="macro-tile" data-macro="screen_record">
+                    <span class="macro-emoji">📹</span>
+                    <div class="macro-info">
+                        <div class="macro-name">Screen Record</div>
+                        <div class="macro-desc">Open macOS recording tool</div>
+                    </div>
+                    <div class="macro-arrow">▶</div>
+                </button>
+                <button class="macro-tile" data-macro="focus_timer">
+                    <span class="macro-emoji">⏱️</span>
+                    <div class="macro-info">
+                        <div class="macro-name">Focus Timer (25m)</div>
+                        <div class="macro-desc">Start a 25 min background timer</div>
+                    </div>
+                    <div class="macro-arrow">▶</div>
+                </button>
+            </div>
+
+            <!-- Custom shell command -->
+            <div class="section-hdr">⚡ Custom Command</div>
+            <div class="custom-macro-box">
+                <input type="text" id="custom-cmd" class="glass-input mono" placeholder="e.g. open -a Calculator">
+                <button class="pill-btn accent" id="btn-run-custom">Run ▶</button>
+            </div>
+            <div class="macro-output" id="macro-output"></div>
+        </div>
+    </section>
+
+    <!-- ── KEYS PAGE (INDEX 5) ────────────────────────────────── -->
+    <section class="page" id="page-keys" data-idx="5">
+        <div class="scroll-content">
+            <h2 class="page-title">⌨️ Keys & Shortcuts</h2>
+
+            <div class="section-hdr">📝 Text & Editing</div>
+            <div class="sys-grid">
+                <button class="sys-tile" data-action="key_cut"><span>✂️</span><span>Cut</span></button>
+                <button class="sys-tile" data-action="key_copy"><span>📄</span><span>Copy</span></button>
+                <button class="sys-tile" data-action="key_paste"><span>📋</span><span>Paste</span></button>
+                <button class="sys-tile" data-action="key_undo"><span>↩️</span><span>Undo</span></button>
+                <button class="sys-tile" data-action="key_redo"><span>↪️</span><span>Redo</span></button>
+                <button class="sys-tile" data-action="key_select_all"><span>🔠</span><span>Select All</span></button>
+                <button class="sys-tile" data-action="key_del_fwd"><span>🗑️</span><span>Del Fwd</span></button>
+                <button class="sys-tile" data-action="key_find"><span>🔍</span><span>Find</span></button>
+                <button class="sys-tile" data-action="key_save"><span>💾</span><span>Save</span></button>
+                <button class="sys-tile" data-action="key_print"><span>🖨️</span><span>Print</span></button>
+            </div>
+
+            <div class="section-hdr">🖋️ Formatting</div>
+            <div class="sys-grid">
+                <button class="sys-tile" data-action="fmt_bold"><span>🅱️</span><span>Bold</span></button>
+                <button class="sys-tile" data-action="fmt_italic"><span>ℹ️</span><span>Italic</span></button>
+                <button class="sys-tile" data-action="fmt_underline"><span>🇺</span><span>Underline</span></button>
+                <button class="sys-tile" data-action="fmt_align_left"><span>⬅️</span><span>Align Left</span></button>
+                <button class="sys-tile" data-action="fmt_align_center"><span>↔️</span><span>Center</span></button>
+                <button class="sys-tile" data-action="fmt_align_right"><span>➡️</span><span>Align Right</span></button>
+            </div>
+
+            <div class="section-hdr">🌐 Browser & Nav</div>
+            <div class="sys-grid">
+                <button class="sys-tile" data-action="key_new_tab"><span>➕</span><span>New Tab</span></button>
+                <button class="sys-tile" data-action="key_refresh"><span>🔄</span><span>Refresh</span></button>
+                <button class="sys-tile" data-action="key_pg_up"><span>🔼</span><span>Page Up</span></button>
+                <button class="sys-tile" data-action="key_pg_dn"><span>🔽</span><span>Page Down</span></button>
+                <button class="sys-tile" data-action="key_home"><span>⏭️</span><span>Top</span></button>
+                <button class="sys-tile" data-action="key_end"><span>⏮️</span><span>Bottom</span></button>
+                <button class="sys-tile" data-action="key_zoom_in"><span>🔍</span><span>Zoom In</span></button>
+                <button class="sys-tile" data-action="key_zoom_out"><span>🔎</span><span>Zoom Out</span></button>
+                <button class="sys-tile" data-action="key_zoom_reset"><span>⭕</span><span>Zoom Reset</span></button>
+            </div>
+
+            <div class="section-hdr">🪟 Windows</div>
+            <div class="sys-grid">
+                <button class="sys-tile" data-action="key_hide_app"><span>🙈</span><span>Hide App</span></button>
+                <button class="sys-tile" data-action="key_hide_others"><span>👻</span><span>Hide Others</span></button>
+                <button class="sys-tile" data-action="key_next_win"><span>🔄</span><span>Next Win</span></button>
+            </div>
+
+            <div class="section-hdr">📁 Finder Shortcuts</div>
+            <div class="sys-grid">
+                <button class="sys-tile" data-action="fnd_new_folder"><span>📂</span><span>New Folder</span></button>
+                <button class="sys-tile" data-action="fnd_get_info"><span>ℹ️</span><span>Get Info</span></button>
+                <button class="sys-tile" data-action="fnd_duplicate"><span>👯</span><span>Duplicate</span></button>
+                <button class="sys-tile" data-action="fnd_del_imm"><span>🔥</span><span>Delete Fast</span></button>
+                <button class="sys-tile" data-action="fnd_connect_server"><span>🌍</span><span>Connect</span></button>
+            </div>
+
+            <div class="section-hdr">🪄 UI Toggles & Fun</div>
+            <div class="sys-grid">
+                <button class="sys-tile" data-action="toggle_dock"><span>🪄</span><span>Toggle Dock</span></button>
+                <button class="sys-tile" data-action="toggle_menu_bar"><span>🪄</span><span>Menu Bar</span></button>
+                <button class="sys-tile" data-action="vol_max"><span>🔊</span><span>Vol Max</span></button>
+                <button class="sys-tile" data-action="vol_min"><span>🔉</span><span>Vol Low</span></button>
+                <button class="sys-tile" data-action="log_out"><span>👋</span><span>Log Out</span></button>
+                <button class="sys-tile" data-action="open_siri"><span>🤖</span><span>Siri</span></button>
+                <button class="sys-tile" data-action="start_dictation"><span>🎙️</span><span>Dictation</span></button>
+                <button class="sys-tile" data-action="say_joke"><span>😂</span><span>Tell Joke</span></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── NUMPAD PAGE (INDEX 6) ────────────────────────────────── -->
+    <section class="page" id="page-numpad" data-idx="6">
+        <div class="scroll-content">
+            <h2 class="page-title">🔢 Numpad</h2>
+            
+            <div class="numpad-container">
+                <button class="sys-tile" data-action="num_esc"><span>⎋</span><span>Esc</span></button>
+                <button class="sys-tile" data-action="num_div"><span>÷</span><span>Div</span></button>
+                <button class="sys-tile" data-action="num_mul"><span>×</span><span>Mul</span></button>
+                <button class="sys-tile" data-action="num_del"><span>⌫</span><span>Del</span></button>
+
+                <button class="sys-tile" data-action="num_7"><span>7</span><span></span></button>
+                <button class="sys-tile" data-action="num_8"><span>8</span><span></span></button>
+                <button class="sys-tile" data-action="num_9"><span>9</span><span></span></button>
+                <button class="sys-tile" data-action="num_sub"><span>−</span><span>Sub</span></button>
+
+                <button class="sys-tile" data-action="num_4"><span>4</span><span></span></button>
+                <button class="sys-tile" data-action="num_5"><span>5</span><span></span></button>
+                <button class="sys-tile" data-action="num_6"><span>6</span><span></span></button>
+                <button class="sys-tile" data-action="num_add"><span>+</span><span>Add</span></button>
+
+                <button class="sys-tile" data-action="num_1"><span>1</span><span></span></button>
+                <button class="sys-tile" data-action="num_2"><span>2</span><span></span></button>
+                <button class="sys-tile" data-action="num_3"><span>3</span><span></span></button>
+                <button class="sys-tile" data-action="num_eq"><span>=</span><span>Equals</span></button>
+
+                <button class="sys-tile" data-action="num_caps"><span>⇪</span><span>Caps</span></button>
+                <button class="sys-tile" data-action="num_0"><span>0</span><span></span></button>
+                <button class="sys-tile" data-action="num_dot"><span>.</span><span>Dot</span></button>
+                <button class="sys-tile" data-action="num_enter"><span>⏎</span><span>Enter</span></button>
+
+                <button class="sys-tile" data-action="num_tab"><span>⇥</span><span>Tab</span></button>
+                <button class="sys-tile" data-action="num_space"><span>␣</span><span>Space</span></button>
+                <button class="sys-tile" data-action="num_screenshot"><span>📸</span><span>Snip</span></button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- ── Bottom Tab Bar ────────────────────────────────── -->
+<nav class="tab-bar">
+    <button class="tab-item active" data-page="trackpad" data-idx="0">
+        <span class="tab-icon">🖱️</span>
+        <span class="tab-lbl">Trackpad</span>
+    </button>
+    <button class="tab-item" data-page="music" data-idx="1">
+        <span class="tab-icon">🎵</span>
+        <span class="tab-lbl">Music</span>
+    </button>
+    <button class="tab-item" data-page="apps" data-idx="2">
+        <span class="tab-icon">🚀</span>
+        <span class="tab-lbl">Apps</span>
+    </button>
+    <button class="tab-item" data-page="system" data-idx="3">
+        <span class="tab-icon">⚙️</span>
+        <span class="tab-lbl">System</span>
+    </button>
+    <button class="tab-item" data-page="macros" data-idx="4">
+        <span class="tab-icon">✨</span>
+        <span class="tab-lbl">Macros</span>
+    </button>
+    <button class="tab-item" data-page="keys" data-idx="5">
+        <span class="tab-icon">⌨️</span>
+        <span class="tab-lbl">Keys</span>
+    </button>
+    <button class="tab-item" data-page="numpad" data-idx="6">
+        <span class="tab-icon">🔢</span>
+        <span class="tab-lbl">Pad</span>
+    </button>
+</nav>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Live Screen Modal -->
+<div id="screen-modal" class="fullscreen-modal hidden">
+    <button id="btn-close-screen" class="close-btn">✖️ Close</button>
+    <img id="screen-img" alt="Live Screen Stream" />
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
